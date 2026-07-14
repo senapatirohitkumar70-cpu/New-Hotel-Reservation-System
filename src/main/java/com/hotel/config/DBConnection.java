@@ -7,10 +7,9 @@ import java.sql.SQLException;
 public final class DBConnection {
 
     // Read values from Render Environment Variables
-    private static final String URL =
-            System.getenv().getOrDefault(
-                    "DB_URL",
-                    "jdbc:postgresql://localhost:5432/hotel");
+    private static final String URL = System.getenv("DB_URL");
+private static final String USER = System.getenv("DB_USER");
+private static final String PASSWORD = System.getenv("DB_PASSWORD");
 
     private static final String USER =
             System.getenv().getOrDefault(
@@ -28,6 +27,9 @@ public final class DBConnection {
     public static Connection getConnection() {
 
         try {
+System.out.println("DB_URL = " + URL);
+System.out.println("DB_USER = " + USER);
+
 
             return DriverManager.getConnection(URL, USER, PASSWORD);
 
