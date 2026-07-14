@@ -6,46 +6,52 @@ import java.sql.SQLException;
 
 public final class DBConnection {
 
-    // Database Configuration
-    private static final String URL = "jdbc:postgresql://localhost:5432/hotel";
-    private static final String USER = "postgres";
-    private static final String PASSWORD = "1234";
+    // Read values from Render Environment Variables
+    private static final String URL =
+            System.getenv().getOrDefault(
+                    "DB_URL",
+                    "jdbc:postgresql://localhost:5432/hotel");
 
-    // Prevent object creation
+    private static final String USER =
+            System.getenv().getOrDefault(
+                    "DB_USER",
+                    "postgres");
+
+    private static final String PASSWORD =
+            System.getenv().getOrDefault(
+                    "DB_PASSWORD",
+                    "1234");
+
     private DBConnection() {
     }
 
-    /**
-     * Returns a database connection.
-     */
-   public static Connection getConnection() {
+    public static Connection getConnection() {
 
-    try {
-        return DriverManager.getConnection(URL, USER, PASSWORD);
+        try {
 
-    } catch (SQLException e) {
+            return DriverManager.getConnection(URL, USER, PASSWORD);
 
-        System.out.println("Database Connection Failed");
-        System.out.println(e.getMessage());
+        } catch (SQLException e) {
 
-        return null;
+            System.out.println("Database Connection Failed");
+            System.out.println(e.getMessage());
+
+            return null;
+        }
     }
-}
 
-    /**
-     * Test Database Connection
-     */
     public static void main(String[] args) {
 
         try (Connection connection = getConnection()) {
 
             if (connection != null) {
-                System.out.println("✅ Database Connected Successfully");
+                System.out.println("Database Connected Successfully");
             }
 
         } catch (SQLException e) {
-            System.out.println("❌ Database Connection Failed");
+
             e.printStackTrace();
+
         }
     }
 }
