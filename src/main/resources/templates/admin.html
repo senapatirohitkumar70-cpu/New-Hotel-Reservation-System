@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Admin Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+            <li><a href="/payment">Payment</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="dashboard">
+
+    <h1>Admin Dashboard</h1>
+    <p style="text-align:center;color:#666;font-size:18px;">
+
+Welcome to the Hotel Reservation Management System
+
+</p>
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-card">
+
+            <h3>Total Rooms</h3>
+
+            <h2 th:text="${totalRooms}"></h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Available Rooms</h3>
+
+            <h2 th:text="${availableRooms}"></h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Booked Rooms</h3>
+
+            <h2 th:text="${bookedRooms}"></h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Total Customers</h3>
+
+            <h2 th:text="${totalCustomers}"></h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Total Bookings</h3>
+
+            <h2 th:text="${totalBookings}"></h2>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h3>Total Revenue</h3>
+
+            <h2>₹ ₹ <span th:text="${#numbers.formatDecimal(totalRevenue,1,'COMMA',2,'POINT')}"></span></h2>
+
+        </div>
+
+    </div>
+    <!-- ===========================
+     Recent Bookings
+=========================== -->
+
+<section class="recent-bookings">
+
+    <h2>Recent Bookings</h2>
+
+    <table class="room-table">
+
+        <thead>
+
+        <tr>
+
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Room</th>
+            <th>Check In</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(recentBookings)}">
+
+            <td colspan="5">
+
+                No recent bookings found.
+
+            </td>
+
+        </tr>
+
+        <tr th:each="booking : ${recentBookings}">
+
+            <td th:text="${booking.bookingId}"></td>
+
+            <td th:text="${booking.customerName}"></td>
+
+            <td th:text="${booking.roomNumber}"></td>
+
+            <td th:text="${booking.checkIn}"></td>
+
+            <td>
+
+                <span
+th:text="${booking.bookingStatus}"
+th:class="${booking.bookingStatus.toString() == 'Booked'} ?
+'status-badge status-booked' :
+'status-badge status-cancelled'">
+</span>
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+<!-- ===========================
+     Recent Payments
+=========================== -->
+
+<section class="recent-bookings">
+
+    <h2>Recent Payments</h2>
+
+    <table class="room-table">
+
+        <thead>
+
+        <tr>
+
+            <th>Payment ID</th>
+            <th>Booking ID</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(recentPayments)}">
+
+            <td colspan="5">
+                No recent payments found.
+            </td>
+
+        </tr>
+
+        <tr th:each="payment : ${recentPayments}">
+
+            <td th:text="${payment.paymentId}"></td>
+
+            <td th:text="${payment.bookingId}"></td>
+
+            <td>
+                ₹ <span th:text="${payment.amount}"></span>
+            </td>
+
+            <td th:text="${payment.paymentMethod}"></td>
+
+            <td>
+
+               <span
+th:text="${payment.paymentStatus}"
+th:class="${payment.paymentStatus == 'Success'} ?
+'status-badge status-success' :
+'status-badge status-failed'">
+</span>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+    <div class="quick-actions">
+
+        <h2>Quick Actions</h2>
+
+        <a href="/rooms">
+            <button>Manage Rooms</button>
+        </a>
+
+        <a href="/bookings">
+            <button>Manage Bookings</button>
+        </a>
+
+        <a href="/payment">
+            <button>Payments</button>
+        </a>
+
+        <a href="/">
+            <button>Home</button>
+        </a>
+
+    </div>
+
+</section>
+<footer class="footer">
+
+    <p>
+
+        © 2026 Hotel Reservation System
+
+    </p>
+
+</footer>
+
+<li>
+    <a href="/reports">Reports</a>
+</li>
+</body>
+
+</html>

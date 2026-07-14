@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Payment</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Payment</h1>
+
+    <form th:action="@{/payment}" method="post">
+
+        <input type="hidden"
+               name="bookingId"
+               th:value="${bookingId}">
+
+        <label>Booking ID</label><br>
+
+        <input
+                type="text"
+                th:value="${bookingId}"
+                readonly>
+
+        <br><br>
+
+        <label>Amount (₹)</label><br>
+
+<input
+        type="text"
+        th:value="${amount}"
+        readonly>
+
+<input
+        type="hidden"
+        name="amount"
+        th:value="${amount}">
+        <br><br>
+
+        <label>Payment Method</label><br>
+
+        <select name="paymentMethod">
+
+            <option value="CASH">Cash</option>
+
+            <option value="CARD">Card</option>
+
+            <option value="UPI">UPI</option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+
+            Pay Now
+
+        </button>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

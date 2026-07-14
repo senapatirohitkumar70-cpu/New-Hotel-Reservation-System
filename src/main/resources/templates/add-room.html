@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Add New Room</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/admin">Admin</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Add New Room</h1>
+
+    <form th:action="@{/add-room}" method="post" class="search-form">
+
+        <label><strong>Room Number</strong></label>
+
+        <input
+                type="text"
+                name="roomNumber"
+                required>
+
+        <br><br>
+
+        <label><strong>Room Type</strong></label>
+
+        <select name="roomType">
+
+            <option value="Standard">Standard</option>
+
+            <option value="Deluxe">Deluxe</option>
+
+            <option value="Suite">Suite</option>
+
+        </select>
+
+        <br><br>
+
+        <label><strong>Price</strong></label>
+
+        <input
+                type="number"
+                name="price"
+                step="0.01"
+                required>
+
+        <br><br>
+
+        <label><strong>Status</strong></label>
+
+        <select name="status">
+
+            <option value="Available">
+                Available
+            </option>
+
+            <option value="Booked">
+                Booked
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+
+            Save Room
+
+        </button>
+
+        <button type="reset">
+
+            Reset
+
+        </button>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

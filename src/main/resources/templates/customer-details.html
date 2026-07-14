@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Customer Details</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/admin">Admin</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Customer Details</h1>
+
+    <table class="room-table">
+
+        <tr>
+
+            <th>Customer ID</th>
+
+            <td th:text="${customer.customerId}"></td>
+
+        </tr>
+
+        <tr>
+
+            <th>Customer Name</th>
+
+            <td th:text="${customer.customerName}"></td>
+
+        </tr>
+
+        <tr>
+
+            <th>Phone</th>
+
+            <td th:text="${customer.phone}"></td>
+
+        </tr>
+
+        <tr>
+
+            <th>Email</th>
+
+            <td th:text="${customer.email}"></td>
+
+        </tr>
+
+    </table>
+
+    <br><br>
+
+    <h2>Booking History</h2>
+<!-- ===========================
+     Customer Statistics
+=========================== -->
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+
+    <h3>Total Amount Spent</h3>
+
+    <h2>
+
+        ₹ <span
+        th:text="${#numbers.formatDecimal(totalSpent,1,'COMMA',2,'POINT')}">
+        </span>
+
+    </h2>
+
+</div>
+
+    <div class="dashboard-card">
+
+        <h3>Total Bookings</h3>
+
+        <h2 th:text="${totalBookings}"></h2>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h3>Active Bookings</h3>
+
+        <h2 th:text="${activeBookings}"></h2>
+
+    </div>
+
+    <div class="dashboard-card">
+
+        <h3>Cancelled Bookings</h3>
+
+        <h2 th:text="${cancelledBookings}"></h2>
+
+    </div>
+
+</div>
+
+<br><br>
+    <table class="room-table">
+
+        <thead>
+
+        <tr>
+
+            <th>Booking ID</th>
+            <th>Room No.</th>
+            <th>Room Type</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(bookings)}">
+
+            <td colspan="6" style="text-align:center;">
+
+                No bookings found.
+
+            </td>
+
+        </tr>
+
+        <tr th:each="booking : ${bookings}">
+
+            <td th:text="${booking.bookingId}"></td>
+
+            <td th:text="${booking.roomNumber}"></td>
+
+            <td th:text="${booking.roomType}"></td>
+
+            <td th:text="${booking.checkIn}"></td>
+
+            <td th:text="${booking.checkOut}"></td>
+
+            <td>
+
+                <span th:text="${booking.bookingStatus}"
+                      class="status-badge">
+                </span>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+    <br>
+
+    <div style="text-align:center;">
+
+        <a href="/customers">
+
+            <button>Back to Customers</button>
+
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

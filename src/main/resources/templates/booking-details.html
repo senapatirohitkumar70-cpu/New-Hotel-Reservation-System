@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Booking Details</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Booking Details</h1>
+
+    <table class="room-table">
+
+        <tr>
+            <th>Booking ID</th>
+            <td th:text="${booking.bookingId}"></td>
+        </tr>
+
+        <tr>
+            <th>Customer Name</th>
+            <td th:text="${booking.customerName}"></td>
+        </tr>
+
+        <tr>
+            <th>Room Number</th>
+            <td th:text="${booking.roomNumber}"></td>
+        </tr>
+
+        <tr>
+            <th>Room Type</th>
+            <td th:text="${booking.roomType}"></td>
+        </tr>
+
+        <tr>
+            <th>Check In</th>
+            <td th:text="${booking.checkIn}"></td>
+        </tr>
+
+        <tr>
+            <th>Check Out</th>
+            <td th:text="${booking.checkOut}"></td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td th:text="${booking.bookingStatus}"></td>
+        </tr>
+
+    </table>
+
+    <br>
+
+    <div style="text-align:center;">
+
+        <a href="/bookings">
+            <button>Back to Bookings</button>
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

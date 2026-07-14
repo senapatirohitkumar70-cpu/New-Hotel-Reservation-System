@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>All Bookings</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>All Bookings</h1>
+<form th:action="@{/search-booking}" method="get" class="search-form">
+
+    <label><strong>Booking ID :</strong></label>
+
+    <input
+            type="number"
+            name="bookingId"
+            required>
+
+    <button type="submit">
+
+        Search
+
+    </button>
+
+    <a href="/bookings">
+
+        <button type="button">
+
+            Reset
+
+        </button>
+
+    </a>
+
+</form>
+
+<br>
+    <table class="room-table">
+
+        <thead>
+
+        <tr>
+
+            <th>Booking ID</th>
+<th>Customer Name</th>
+<th>Room Number</th>
+<th>Room Type</th>
+            
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(bookings)}">
+
+            <td colspan="7">
+
+                No bookings found.
+
+            </td>
+
+        </tr>
+
+        <tr th:each="booking : ${bookings}">
+
+            <td th:text="${booking.bookingId}"></td>
+
+           <td th:text="${booking.customerName}"></td>
+
+<td th:text="${booking.roomNumber}"></td>
+
+<td th:text="${booking.roomType}"></td>
+
+            <td th:text="${booking.checkIn}"></td>
+
+            <td th:text="${booking.checkOut}"></td>
+
+            <td th:text="${booking.bookingStatus}"></td>
+
+           <td>
+
+    <a th:href="@{/booking-details(bookingId=${booking.bookingId})}">
+        <button>View</button>
+    </a>
+
+    <a th:href="@{/cancel-booking(bookingId=${booking.bookingId})}"
+       onclick="return confirm('Are you sure you want to cancel this booking?');">
+
+        <button style="background:red;color:white;">
+            Cancel
+        </button>
+
+    </a>
+
+</td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+</body>
+
+</html>

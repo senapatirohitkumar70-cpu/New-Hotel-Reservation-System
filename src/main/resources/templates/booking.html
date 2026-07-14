@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Book Room</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Room Booking</h1>
+
+    <table class="room-table">
+
+        <tr>
+            <th>Room Number</th>
+            <td th:text="${room.roomNumber}"></td>
+        </tr>
+
+        <tr>
+            <th>Room Type</th>
+            <td th:text="${room.roomType}"></td>
+        </tr>
+
+        <tr>
+            <th>Price</th>
+            <td>₹ <span th:text="${room.price}"></span></td>
+        </tr>
+
+    </table>
+
+    <br>
+
+   <form th:action="@{/booking}" method="post">
+
+    <input type="hidden"
+           name="roomId"
+           th:value="${room.roomId}">
+
+    <label>Name</label><br>
+
+    <input
+            type="text"
+            name="customerName"
+            placeholder="Enter Name"
+            required>
+
+    <br><br>
+
+    <label>Phone</label><br>
+
+    <input
+            type="text"
+            name="phone"
+            placeholder="Enter Phone"
+            required>
+
+    <br><br>
+
+    <label>Email</label><br>
+
+    <input
+            type="email"
+            name="email"
+            placeholder="Enter Email"
+            required>
+
+    <br><br>
+
+    <label>Check In</label><br>
+
+    <input
+            type="date"
+            name="checkIn"
+            required>
+
+    <br><br>
+
+    <label>Check Out</label><br>
+
+    <input
+            type="date"
+            name="checkOut"
+            required>
+
+    <br><br>
+
+    <button type="submit">
+        Confirm Booking
+    </button>
+
+</form>
+
+</section>
+
+</body>
+
+</html>

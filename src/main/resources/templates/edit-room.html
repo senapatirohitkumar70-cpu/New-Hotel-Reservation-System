@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Edit Room</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/admin">Admin</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Edit Room</h1>
+
+    <form th:action="@{/edit-room}" method="post" class="search-form">
+
+        <!-- Hidden Room ID -->
+        <input type="hidden"
+               name="roomId"
+               th:value="${room.roomId}">
+
+        <label><strong>Room Number</strong></label>
+
+        <input
+                type="text"
+                name="roomNumber"
+                th:value="${room.roomNumber}"
+                required>
+
+        <br><br>
+
+        <label><strong>Room Type</strong></label>
+
+        <select name="roomType">
+
+            <option value="Standard"
+                    th:selected="${room.roomType=='Standard'}">
+                Standard
+            </option>
+
+            <option value="Deluxe"
+                    th:selected="${room.roomType=='Deluxe'}">
+                Deluxe
+            </option>
+
+            <option value="Suite"
+                    th:selected="${room.roomType=='Suite'}">
+                Suite
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <label><strong>Price</strong></label>
+
+        <input
+                type="number"
+                name="price"
+                step="0.01"
+                th:value="${room.price}"
+                required>
+
+        <br><br>
+
+        <label><strong>Status</strong></label>
+
+        <select name="status">
+
+            <option value="Available"
+                    th:selected="${room.status=='Available'}">
+                Available
+            </option>
+
+            <option value="Booked"
+                    th:selected="${room.status=='Booked'}">
+                Booked
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button type="submit">
+
+            Update Room
+
+        </button>
+
+        <a href="/rooms">
+
+            <button type="button">
+
+                Cancel
+
+            </button>
+
+        </a>
+
+    </form>
+
+</section>
+
+</body>
+
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Customers</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            Hotel Reservation
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/">Home</a></li>
+            <li><a href="/rooms">Rooms</a></li>
+            <li><a href="/bookings">Bookings</a></li>
+            <li><a href="/customers">Customers</a></li>
+            <li><a href="/admin">Admin</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="rooms-page">
+
+    <h1>Customer Management</h1>
+    <form th:action="@{/search-customers}" method="get" class="search-form">
+
+    <input
+            type="text"
+            name="keyword"
+            placeholder="Search Name, Phone or Email"
+            required>
+
+    <button type="submit">
+
+        Search
+
+    </button>
+
+    <a href="/customers">
+
+        <button type="button">
+
+            Reset
+
+        </button>
+
+    </a>
+
+</form>
+
+<br>
+
+    <table class="room-table">
+
+        <thead>
+
+        <tr>
+
+            <th>ID</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Action</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(customers)}">
+
+            <td colspan="5" style="text-align:center;">
+
+                No customers found.
+
+            </td>
+
+        </tr>
+
+        <tr th:each="customer : ${customers}">
+
+            <td th:text="${customer.customerId}"></td>
+
+            <td th:text="${customer.customerName}"></td>
+
+            <td th:text="${customer.phone}"></td>
+
+            <td th:text="${customer.email}"></td>
+
+            <td>
+
+                <a th:href="@{/customer-details(customerId=${customer.customerId})}">
+
+                    <button>View</button>
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+</body>
+
+</html>

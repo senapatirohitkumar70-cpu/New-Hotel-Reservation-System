@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Booking Report</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+</head>
+
+<body>
+
+<header>
+
+    <nav class="navbar">
+
+        <div class="logo">
+
+            Hotel Reservation System
+
+        </div>
+
+        <ul class="menu">
+
+            <li><a href="/admin">Dashboard</a></li>
+            <li><a href="/reports">Reports</a></li>
+            <li><a href="/logout">Logout</a></li>
+
+        </ul>
+
+    </nav>
+
+</header>
+
+<section class="report-page">
+
+    <h1>Booking Report</h1>
+
+    <!-- ==========================
+         Summary Cards
+    =========================== -->
+
+    <div class="summary-cards">
+
+        <div class="summary-card total">
+
+            <h3>📖 Total Bookings</h3>
+
+            <h1 th:text="${totalBookings}">0</h1>
+
+        </div>
+
+        <div class="summary-card active">
+
+            <h3>✅ Active Bookings</h3>
+
+            <h1 th:text="${activeBookings}">0</h1>
+
+        </div>
+
+        <div class="summary-card cancelled">
+
+            <h3>❌ Cancelled Bookings</h3>
+
+            <h1 th:text="${cancelledBookings}">0</h1>
+
+        </div>
+
+    </div>
+
+    <!-- ==========================
+         Search Form
+    =========================== -->
+
+    <form th:action="@{/booking-report}" method="get" class="search-form">
+
+        <input
+                type="text"
+                name="keyword"
+                placeholder="Search by Booking ID, Customer, Room..."
+                th:value="${keyword}">
+
+        <select name="status">
+
+            <option value="">All Status</option>
+
+            <option value="Booked"
+                    th:selected="${status=='Booked'}">
+
+                Booked
+
+            </option>
+
+            <option value="Cancelled"
+                    th:selected="${status=='Cancelled'}">
+
+                Cancelled
+
+            </option>
+
+        </select>
+
+        <button type="submit">
+
+            Search
+
+        </button>
+
+        <a href="/booking-report">
+
+            <button type="button">
+
+                Reset
+
+            </button>
+
+        </a>
+
+    </form>
+<div style="margin-bottom:20px;">
+
+    <a href="/booking-report/export">
+
+        <button type="button">
+
+            📥 Export CSV
+
+        </button>
+
+    </a>
+
+</div>
+    <br>
+
+    <!-- ==========================
+         Booking Table
+    =========================== -->
+
+    <table class="room-table">
+
+        <thead>
+
+        <tr>
+
+            <th>Booking ID</th>
+            <th>Customer</th>
+            <th>Room</th>
+            <th>Check In</th>
+            <th>Check Out</th>
+            <th>Status</th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        <tr th:if="${#lists.isEmpty(bookings)}">
+
+            <td colspan="6" style="text-align:center;">
+
+                No bookings found.
+
+            </td>
+
+        </tr>
+
+        <tr th:each="booking : ${bookings}">
+
+            <td th:text="${booking.bookingId}"></td>
+
+            <td th:text="${booking.customerName}"></td>
+
+            <td th:text="${booking.roomNumber}"></td>
+
+            <td th:text="${booking.checkIn}"></td>
+
+            <td th:text="${booking.checkOut}"></td>
+
+            <td>
+
+                <span
+                        th:text="${booking.bookingStatus}"
+
+                        th:style="${booking.bookingStatus.toString() == 'Booked'}
+                        ? 'color:green;font-weight:bold;'
+                        : 'color:red;font-weight:bold;'">
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        </tbody>
+
+    </table>
+
+</section>
+
+</body>
+
+</html>
